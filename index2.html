@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <!-- ✅ CRITICAL MOBILE SCREEN RENDER AUTO-SCALING FIX APPLIED -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- ✅ PREVENTS SAFARI FROM MISINTERPRETING CODE STRINGS AS CELLPHONE NUMBERS -->
+    <meta name="format-detection" content="telephone=no">
+
+    <title>INDAY CLMS</title>
+    
+    <!-- PWA Installation Registration Manifest Links -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #16a085;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+      body {
+    /* 🖼️ Your updated background image path */
+    background-image: url('img/photo.jpeg'); 
+    background-position: center;                  
+    background-repeat: no-repeat;                 
+    background-size: cover;                       
+    background-attachment: fixed;                 
+
+    color: var(--text);
+    padding: 20px;
+    /* ✅ Change block flow direction to vertical stack */
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;    
+    min-height: 100vh;
+}
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+            margin: 0 auto;         
+            /* ✅ Force layout boundaries so active cards expand naturally without breaking constraints */
+            display: block; 
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
+        }
+
+        h1 { font-size: 1.4rem; color: var(--primary); }
+        h2 { font-size: 1.2rem; margin-bottom: 15px; line-height: 1.4; color: #34495e; }
+
+        .btn {
+            background: var(--primary);
+            color: white !important;
+            text-decoration: none !important;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: inline-block;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+
+	}
+
+	.rank-select {
+            background: #f1f5f9;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .rank-select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-secondary { background: #718096; }
+        .btn-success { background: var(--secondary); }
+
+        .topic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .topic-card {
+            background: #f1f5f9;
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--primary);
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-align: left;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+        }
+
+        .topic-card:hover {
+            background: #e2e8f0;
+        }
+
+        .subtopic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .subtopic-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 12px 10px;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .subtopic-btn:hover {
+            background: #e2e8f0;
+            border-color: var(--primary);
+        }
+
+        .summary-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: var(--radius);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .q-block {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .ans-toggle {
+            display: none;
+        }
+
+        .ans-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .ans-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #cbd5e1;
+            color: var(--secondary);
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .ans-toggle:checked ~ .ans-content {
+            display: block !important;
+        }
+
+        .ans-toggle:checked ~ .ans-btn {
+            background: #718096;
+        }
+
+        /* Pure CSS clean display engine layout switcher */
+        .screen {
+            display: none;
+            width: 100%;
+        }
+
+        /* Standard active path controller targets folders instantly */
+        .screen:target {
+            display: block !important;
+        }
+
+        /* Show the main menu screen when the page layout has no anchor targets */
+        #main-menu {
+            display: block;
+        }
+
+        /* TRADITIONAL ACCOSIATIVE COMBINATOR ENGINE OVERRIDE:
+           If ANY summary folder or quiz view panel is currently active, 
+           instantly use sibling tracking rules to force the main menu to display:none! */
+        #summary-a:target ~ #main-menu,
+        #summary-b:target ~ #main-menu,
+        #summary-c:target ~ #main-menu,
+        #summary-d:target ~ #main-menu,
+        #summary-e:target ~ #main-menu,
+        #summary-f:target ~ #main-menu,
+        #summary-g:target ~ #main-menu,
+        #summary-h:target ~ #main-menu,
+        #summary-i:target ~ #main-menu,
+        #summary-j:target ~ #main-menu,
+        div[id^="quiz-"]:target ~ #main-menu {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+
+        <!-- =================================================== -->
+        <!-- TOPIC A: NAVIGATION DIRECTORY                       -->
+        <!-- =================================================== -->
+        <div id="summary-a" class="screen">
+            <header>
+                <h1>🚢 CLMS Reviewer</h1>
+                <a href="#" class="btn btn-secondary">🏠 Topics</a>
+            </header>
+            <h2 style="font-size: 1.4rem; color: var(--primary);">A - NAVIGATION</h2>
+            <div class="summary-box">Safe vessel piloting principles, navigational charts, voyage planning, tracking tools, and rules of the road (COLREGs).</div>
+            
+            <h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+            
+            <!-- Dual Layout Grid Layer Split -->
+            <div style="display: flex; gap: 20px; justify-content: space-between;">
+    
+                <!-- COLUMN 1: E-LEARNING (All Standard Study Sheets Grouped Symmetrically) -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+                    <a href="#quiz-0A0211" class="subtopic-btn">0.A.02.11</a>
+                    <a href="#quiz-0A0309" class="subtopic-btn">0.A.03.09</a>
+                    <a href="#quiz-0A0317" class="subtopic-btn">0.A.03.17</a> <!-- ✅ Moved cleanly to Column 1 where it maps correctly -->
+                    <a href="#quiz-0A0511" class="subtopic-btn">0.A.05.11</a>
+                    <a href="#quiz-0A0512" class="subtopic-btn">0.A.05.12</a>
+                    <a href="#quiz-0A0701" class="subtopic-btn">0.A.07.01</a>
+                </div>
+
+                <!-- COLUMN 2: ON BOARD ASSESSMENT (Reserved for Practical Checklists) -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <!-- Ready for any active .P.3O reference sheets if you append them later -->
+                    <div style="text-align:center; color:#718096; font-size:0.85rem; padding:20px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px; min-height: 80px; display: flex; align-items: center; justify-content: center;">No on-board codes registered.</div>
+                </div>
+                
+            </div>
+        </div>
+
+
+        <!-- =================================================== -->
+        <!-- TOPIC B: GMDSS AND COMMUNICATION DIRECTORY          -->
+        <!-- =================================================== -->
+        <div id="summary-b" class="screen">
+            <header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header>
+            <h2 style="font-size: 1.4rem; color: var(--primary);">B - GMDSS and Communication</h2>
+            <div class="summary-box">Global Maritime Distress and Safety System regulations, equipment requirements (VHF, MF/HF, Inmarsat), automated priority tracking, and search and rescue procedures.</div>
+            
+            <h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+
+            <!-- Two Column Layout Container split for E-Learning vs On-Board Assessment -->
+            <div style="display: flex; gap: 20px; justify-content: space-between;">
+        
+                <!-- COLUMN 1: E-LEARNING -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+                    <a href="#quiz-0B0101" class="subtopic-btn">0.B.01.01</a>
+		    <a href="#quiz-0B0107" class="subtopic-btn">0.B.01.07</a>
+                </div>
+
+                <!-- COLUMN 2: ON BOARD ASSESSMENT -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <a href="#quiz-0B0115P3O" class="subtopic-btn">0.B.01.15.P.3O</a>
+                    <a href="#quiz-0B0119P3O" class="subtopic-btn">0.B.01.19.P.3O</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- TOPIC C: CARGO OPERATIONS DIRECTORY                 -->
+        <!-- =================================================== -->
+        <div id="summary-c" class="screen">
+            <header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header>
+            <h2 style="font-size: 1.4rem; color: var(--primary);">C - CARGO OPERATIONS</h2>
+            <div class="summary-box">Procedures for loading, securing, monitoring, and discharging safely while optimizing ship draft metrics and absolute vessel stability limits.</div>
+            
+            <h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+
+            <!-- Two Column Layout Container split for E-Learning vs On-Board Assessment -->
+            <div style="display: flex; gap: 20px; justify-content: space-between;">
+        
+                <!-- COLUMN 1: E-LEARNING -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+                    <a href="#quiz-0C060202" class="subtopic-btn">0.C.06.02.02</a>
+		    <a href="#quiz-0C060206" class="subtopic-btn">0.C.06.02.06</a>
+		    <a href="#quiz-0C060210" class="subtopic-btn">0.C.06.02.10</a>
+		    <a href="#quiz-0C060212" class="subtopic-btn">0.C.06.02.12</a>
+                </div>
+
+                <!-- COLUMN 2: ON BOARD ASSESSMENT -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <!-- Ready for any .P.3O reference codes if they are added later -->
+                    <div style="text-align:center; color:#718096; font-size:0.85rem; padding:15px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px;">No on-board codes registered.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- TOPIC D: PERSONNEL MANAGEMENT & CREWING DIRECTORY   -->
+        <!-- =================================================== -->
+        <div id="summary-d" class="screen">
+            <header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header>
+            <h2 style="font-size: 1.4rem; color: var(--primary);">D - Personnel Management and Crewing</h2>
+            <div class="summary-box">Mastering crew organization parameters, watchkeeping rotation routines, rest hour compliance matrix verification, and STCW standard crew alignment profiles.</div>
+            
+            <h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+            <div style="display: flex; gap: 20px; justify-content: space-between;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+		    <a href="#quiz-0D0114" class="subtopic-btn">0.D.01.14</a>
+		    <a href="#quiz-0D0115" class="subtopic-btn">0.D.01.15</a>
+		    <a href="#quiz-0D0116" class="subtopic-btn">0.D.01.16</a>
+		    <a href="#quiz-0D0217" class="subtopic-btn">0.D.02.17</a>
+                    <a href="#quiz-0D0218" class="subtopic-btn">0.D.02.18</a>
+                    <a href="#quiz-0D0307" class="subtopic-btn">0.D.03.07</a>
+                    <a href="#quiz-0D0309" class="subtopic-btn">0.D.03.09</a>
+                    <a href="#quiz-0D0419" class="subtopic-btn">0.D.04.19</a>
+                    <a href="#quiz-0D0420" class="subtopic-btn">0.D.04.20</a>
+                    <a href="#quiz-0D0422" class="subtopic-btn">0.D.04.22</a>
+                    <a href="#quiz-0D0424" class="subtopic-btn">0.D.04.24</a>
+                    <a href="#quiz-0D0425" class="subtopic-btn">0.D.04.25</a>
+                    <a href="#quiz-0D0426" class="subtopic-btn">0.D.04.26</a>
+		    <a href="#quiz-0D0427" class="subtopic-btn">0.D.04.27</a>
+                </div>
+
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <div style="text-align:center; color:#718096; font-size:0.85rem; padding:15px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px;">No on-board codes registered.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- TOPIC E: SAFETY AND SECURITY		         -->
+        <!-- =================================================== -->
+        <div id="summary-e" class="screen"><header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header>
+	<h2 style="font-size: 1.4rem; color: var(--primary);">E - SAFETY AND SECURITY</h2>
+		
+		<h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+            	<div style="display: flex; gap: 20px; justify-content: space-between;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+                    	<a href="#quiz-0E0136" class="subtopic-btn">0.E.01.36</a>
+			<a href="#quiz-0E0137" class="subtopic-btn">0.E.01.37</a>
+			<a href="#quiz-0E0141" class="subtopic-btn">0.E.01.41</a>
+			<a href="#quiz-0E0142" class="subtopic-btn">0.E.01.42</a>
+		</div>
+
+		<div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <a href="#quiz-0E0101" class="subtopic-btn">0.E.01.01</a>
+		</div>
+		</div>
+        </div>
+
+	<!-- =================================================== -->
+        <!-- TOPIC F: AUDITS, SURVEYS AND REGULATORY COMPLIANCE  -->
+        <!-- =================================================== -->
+        <div id="summary-f" class="screen"><header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header><h2>F - Audits, Surveys and Regulatory Compliance</h2><div class="summary-box">Ready for next reference module mapping...</div></div>
+
+
+	<!-- =================================================== -->
+        <!-- TOPIC G: MAINTENANCE AND REPAIR		         -->
+        <!-- =================================================== -->
+        <div id="summary-g" class="screen">
+            <header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header>
+            <h2 style="font-size: 1.4rem; color: var(--primary);">G - Maintenance and Repair</h2>
+            
+            <h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+            <div style="display: flex; gap: 20px; justify-content: space-between;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+                    <a href="#quiz-0G010404" class="subtopic-btn">0.G.01.04.04</a>
+		    <a href="#quiz-0G010405" class="subtopic-btn">0.G.01.04.05</a>
+		    <a href="#quiz-0G010505" class="subtopic-btn">0.G.01.05.05</a>
+		    <a href="#quiz-0G010509" class="subtopic-btn">0.G.01.05.09</a>
+		    <a href="#quiz-0G010510" class="subtopic-btn">0.G.01.05.10</a>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <div style="text-align:center; color:#718096; font-size:0.85rem; padding:15px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px;">No on-board codes registered.</div>
+                </div>
+            </div>
+        </div>
+
+
+	<!-- =================================================== -->
+        <!-- TOPIC H: MAINTENANCE AND REPAIR		         -->
+        <!-- =================================================== -->
+        <div id="summary-h" class="screen"><header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header><h2>H - Machinery and Electrical Operations</h2><div class="summary-box">Ready for next reference module mapping...</div></div>
+
+
+	<!-- =================================================== -->
+        <!-- TOPIC I: MAINTENANCE AND REPAIR		         -->
+        <!-- =================================================== -->
+        <div id="summary-i" class="screen"><header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header><h2>I - KLQSMS and Company Specific Training</h2><div class="summary-box">Ready for next reference module mapping...</div></div>
+
+
+	<!-- =================================================== -->
+        <!-- TOPIC J: EMERGENCY RESPONSE		         -->
+        <!-- =================================================== -->
+        <div id="summary-j" class="screen">
+            <header><h1>🚢 CLMS Reviewer</h1><a href="#" class="btn btn-secondary">🏠 Topics</a></header>
+            <h2 style="font-size: 1.4rem; color: var(--primary);">J - Emergency Response</h2>
+            <div class="summary-box">Procedures for shipboard emergencies, contingency drills, life-saving appliance deployments, and high-risk enclosed space execution protocols.</div>
+            
+            <h4 style="margin-bottom: 15px; color: var(--primary);">Select Reference Code Subtopic:</h4>
+            <div style="display: flex; gap: 20px; justify-content: space-between;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">💻 E-Learning</div>
+                    <a href="#quiz-0J0122" class="subtopic-btn">0.J.01.22</a>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="font-weight: bold; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; margin-bottom: 5px; text-align: center;">⚓ On-Board Assessment</div>
+                    <div style="text-align:center; color:#718096; font-size:0.85rem; padding:15px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px;">No on-board codes registered.</div>
+                </div>
+            </div>
+        </div>
+
+	<script src="ranks.js"></script>
+        <!-- ✅ HIDDEN STORAGE SCRIPTS LINK: Loads your long question list automatically -->
+        <script src="questions.js"></script>
+
+	<!-- =================================================== -->
+        <!-- SCREEN 1: MAIN MENU WITH FUNCTIONAL ENGINE SEARCH   -->
+        <!-- =================================================== -->
+        <div id="main-menu" class="screen">
+            <header>
+                <h1>🚢 CLMS Reviewer</h1>
+                
+                <!-- CREW RANK DROPDOWN MENU -->
+                <select class="rank-select" onchange="handleRankFilter(this)" aria-label="Select Crew Rank">
+                    <option value="" disabled selected>👤 Select Rank</option>
+                    <option value="master">MASTER</option>
+                    <option value="coff">C/OFF</option>
+                    <option value="2off">2/OFF</option>
+                    <option value="3off">3/OFF</option>
+                    <option value="bosun">Bosun</option>
+                    <option value="ab">A/B</option>
+                    <option value="os">O/S</option>
+                    <option value="dcdt">D/CDT</option>
+                    <option value="cengr">C/ENGR</option>
+                    <option value="1aengr">1A/ENGR</option>
+                    <option value="2aengr">2A/ENGR</option>
+                    <option value="3aengr">3A/ENGR</option>
+                    <option value="no1oiler">No1 Oiler</option>
+                    <option value="oiler">Oiler</option>
+                    <option value="wiper">Wiper</option>
+                    <option value="ecdt">E/CDT</option>
+                    <option value="cck">CCK</option>
+                    <option value="2ck">2CK</option>
+                    <option value="msm">MSM</option>
+                    <option value="to">T/O</option>
+                </select>
+            </header>
+
+            <!-- Header Row containing the matching title and the new Home reset button -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 id="menuTitle" style="font-size: 1.2rem; margin: 0;">Select a Topic to Review</h2>
+                <!-- ✅ ADDED HOME BUTTON FOR RAPID RESET -->
+                <button id="homeResetBtn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem; display: none;" onclick="resetReviewerHome()">🏠 Home</button>
+            </div>
+            
+            <div id="searchableList" style="width: 100%; margin-top: 15px;">
+                
+                <!-- This single container receptacle will pull your exact 2-column view out of ranks.js -->
+                <div id="global-matrix-matrix-placeholder" style="width: 100%;">
+                    <!-- Loaded dynamically from ranks.js on dropdown change -->
+                </div>
+
+                <!-- Keep your standard wide topic folder cards below it for default view -->
+                <div id="default-topic-banners" class="topic-list" style="display: flex; flex-direction: column; gap: 12px;">
+                    <a href="#summary-a" class="topic-card" id="card-a">A - NAVIGATION</a>
+                    <a href="#summary-b" class="topic-card" id="card-b">B - GMDSS and Communication</a>
+                    <a href="#summary-c" class="topic-card" id="card-c">C - CARGO OPERATIONS</a>
+                    <a href="#summary-d" class="topic-card" id="card-d">D - Personnel Management and Crewing</a>
+                    <a href="#summary-e" class="topic-card" id="card-e">E - SAFETY AND SECURITY</a>
+                    <a href="#summary-f" class="topic-card" id="card-f">F - Audits, Surveys and Regulatory Compliance</a>
+                    <a href="#summary-g" class="topic-card" id="card-g">G - Maintenance and Repair</a>
+                    <a href="#summary-h" class="topic-card" id="card-h">H - Machinery and Electrical Operations</a>
+                    <a href="#summary-i" class="topic-card" id="card-i">I - KLQSMS and Company Specific Training</a>
+                    <a href="#summary-j" class="topic-card" id="card-j">J - Emergency Response</a>
+                </div>
+
+            </div>
+                    
+                   
+
+
+		<!-- ✅ UNIFIED HIGH-PERFORMANCE GLOBAL CARD RECEPTACLE -->
+                <div class="topic-wrapper" id="global-rank-matrix-container" style="display: none; width: 100%;">
+                    <!-- The entire 2-column stacked layout builds instantly here from ranks.js -->
+                </div>
+
+		
+
+        <script>
+        // Real-time search engine bar tracker
+        function executeReviewerSearch() {
+            var input = document.getElementById('menuSearch').value.toLowerCase().trim();
+            var listTitle = document.getElementById('menuTitle');
+            var homeBtn = document.getElementById('homeResetBtn');
+            var matrixBox = document.getElementById('global-rank-matrix-container');
+            var cards = document.getElementsByClassName('topic-card');
+            
+            if (input === "") {
+                resetReviewerHome();
+                return;
+            }
+
+            listTitle.innerText = "🔍 Search Results Matrix Match:";
+            if (homeBtn) homeBtn.style.display = 'inline-block';
+            
+            if (matrixBox) matrixBox.style.setProperty('display', 'none', 'important');
+            
+            if (cards && cards.length > 0) {
+                for (var k = 0; k < cards.length; k++) {
+                    if (cards[k]) {
+                        var text = cards[k].innerText.toLowerCase();
+                        cards[k].style.display = text.includes(input) ? 'block' : 'none';
+                    }
+                }
+            }
+        }
+
+               // UNIVERSAL AUTOMATED STRUCTURE-ISOLATING DECK RANK ROUTER
+        function handleRankFilter(selectElement) {
+            var selectedRank = selectElement.value.toLowerCase().trim();
+            var searchBar = document.getElementById('menuSearch');
+            var listTitle = document.getElementById('menuTitle');
+            var homeBtn = document.getElementById('homeResetBtn');
+            var matrixBox = document.getElementById('global-rank-matrix-container');
+            
+            if (!selectedRank) return;
+            
+            if (searchBar) searchBar.value = ""; 
+            if (homeBtn) homeBtn.style.display = 'inline-block';
+            listTitle.innerText = "👤 " + selectElement.options[selectElement.selectedIndex].text + " COMPETENCY MATRIX:";
+
+            // 1. Hide the baseline wide topic navigation folder rows out of view
+            var cards = document.getElementsByClassName('topic-card');
+            if (cards && cards.length > 0) {
+                for (var k = 0; k < cards.length; k++) {
+                    if (cards[k]) cards[k].style.setProperty('display', 'none', 'important');
+                }
+            }
+
+            // 2. DIRECT BLOCKS RENDERING: Pulls pure HTML structures straight out of your variables
+            if (matrixBox) {
+                if (selectedRank === 'master' && typeof globalUnifiedDashboardHTML !== 'undefined') {
+                    matrixBox.innerHTML = globalUnifiedDashboardHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                } else if (selectedRank === 'coff' && typeof globalCoffMatrixHTML !== 'undefined') {
+                    matrixBox.innerHTML = globalCoffMatrixHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                } else if (selectedRank === '2off' && typeof global2offMatrixHTML !== 'undefined') {
+                    matrixBox.innerHTML = global2offMatrixHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                 } else if (selectedRank === '3off' && typeof global3offMatrixHTML !== 'undefined') {
+                    matrixBox.innerHTML = global3offMatrixHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                } else if (selectedRank === 'bosun' && typeof globalBosunMatrixHTML !== 'undefined') {
+                    matrixBox.innerHTML = globalBosunMatrixHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                } else if (selectedRank === 'ab' && typeof globalAbMatrixHTML !== 'undefined') {
+                    matrixBox.innerHTML = globalAbMatrixHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                } else if (selectedRank === 'os' && typeof globalOsMatrixHTML !== 'undefined') {
+                    // ✅ DIRECTE INJECTIE ROUTE INGESCHAKELD VOOR OS
+                    matrixBox.innerHTML = globalOsMatrixHTML;
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                } else {
+                    matrixBox.innerHTML = '<div style="text-align:center; padding: 35px 20px; color: #718096; font-weight:bold; background: #ffffff; border: 2px dashed #e2e8f0; border-radius: 8px; margin-top:15px; font-size: 0.95rem;">⚠️ MATRIX ROUTE DATA NOT COMPILED FOR THIS DECK RANK YET</div>';
+                    matrixBox.style.setProperty('display', 'block', 'important');
+                }
+                
+                // CLEAN INITIALIZATION: Safely forces all nested panels to stay hidden on initial change load
+                var subGrids = matrixBox.querySelectorAll('div[id*="-grid"], div[id*="-coff"], div[id*="-2off"], div[id*="-3off"], div[id*="-bosun"], div[id*="-ab"], div[id*="-os"]');
+                if (subGrids && subGrids.length > 0) {
+                    for (var g = 0; g < subGrids.length; g++) {
+                        subGrids[g].style.setProperty('display', 'none', 'important');
+                    }
+                }
+            }
+        }
+
+
+        // UNIVERSAL ACCORDION TOGGLE ENGINE MECHANISM
+        function toggleSectionCodes(elementId) {
+            var targetGrid = document.getElementById(elementId);
+            if (targetGrid) {
+                var currentDisplay = targetGrid.style.display || window.getComputedStyle(targetGrid).display;
+                
+                if (currentDisplay === 'none') {
+                    targetGrid.style.setProperty('display', 'block', 'important');
+                } else {
+                    targetGrid.style.setProperty('display', 'none', 'important');
+                }
+            }
+        }
+
+         // HOME MAIN DASHBOARD RESET HANDLER (CRASH-PROOF MODIFIER)
+        function resetReviewerHome() {
+            var menuTitle = document.getElementById('menuTitle');
+            if (menuTitle) menuTitle.innerText = "Select a Topic to Review";
+            
+            var homeBtn = document.getElementById('homeResetBtn');
+            var searchBar = document.getElementById('menuSearch');
+            var matrixBox = document.getElementById('global-rank-matrix-container');
+            
+            // Try matching drop-down lists via structural ID handles or native class configurations
+            var rankSelect = document.getElementById('rankSelect') || document.querySelector('.rank-select');
+            
+            if (homeBtn) homeBtn.style.display = 'none';
+            if (searchBar) searchBar.value = "";
+            if (rankSelect) rankSelect.selectedIndex = 0; 
+            
+            if (matrixBox) {
+                matrixBox.innerHTML = "";
+                matrixBox.style.setProperty('display', 'none', 'important');
+            }
+            
+            var cards = document.getElementsByClassName('topic-card');
+            if (cards && cards.length > 0) {
+                for (var k = 0; k < cards.length; k++) {
+                    if (cards[k]) cards[k].style.setProperty('display', 'block', 'important');
+                }
+            }
+        }
+
+        // REGISTER SEAMLESS OFFLINE SERVICE WORKER CACHING ENGINE Pipeline
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js')
+                .then(function(registration) {
+                    console.log('✔ ServiceWorker registration successful with scope: ', registration.scope);
+                })
+                .catch(function(err) {
+                    console.log('❌ ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
+
